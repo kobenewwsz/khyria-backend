@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" data-view="landing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KHYRIA — Nocturne</title>
+<meta name="description" content="Khyria — a quiet late-night console, curled in shadow.">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@200;300;400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+
+:root{
+  --void:#050506;--ink:#0a0a0c;--charcoal:#121214;--corduroy:#1a1a1e;
+  --rib:#26262c;--fog:#585862;--ash:#8b8b95;--bone:#e9e5dc;
+  --eye:#f6f2e8;--glow:#d6cbb2;--line:rgba(255,255,255,.07);
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --serif:'Instrument Serif',Georgia,serif;
+}
+
+html{height:100%}
+body{
+  margin:0;min-height:100dvh;
+  background:
+    radial-gradient(140% 90% at 8% 0%, #101014 0%, transparent 55%),
+    radial-gradient(100% 80% at 92% 100%, #0c0c10 0%, transparent 60%),
+    var(--void);
+  color:var(--ash);font-family:var(--sans);font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+.grain{
+  position:fixed;inset:-60%;z-index:9000;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size:220px 220px;opacity:.055;mix-blend-mode:screen;
+  animation:grain 7s steps(9) infinite;
+}
+@keyframes grain{
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}
+  20%{transform:translate(-4%,2%)}30%{transform:translate(2%,-4%)}
+  40%{transform:translate(-2%,4%)}50%{transform:translate(-4%,2%)}
+  60%{transform:translate(3%,0)}70%{transform:translate(0,3%)}
+  80%{transform:translate(-3%,2%)}90%{transform:translate(2%,-2%)}
+}
+.vignette{
+  position:fixed;inset:0;z-index:8000;pointer-events:none;
+  background:radial-gradient(120% 100% at 50% 42%, transparent 38%, rgba(0,0,0,.78) 100%);
+}
+
+.scene{position:absolute;inset:0;overflow:hidden;background:#000}
+.side-light{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(60% 70% at 4% 38%, rgba(206,196,174,.14), transparent 68%),
+    radial-gradient(42% 52% at 98% 62%, rgba(120,132,152,.055), transparent 70%);
+}
+.sofa{
+  position:absolute;left:-6%;right:-6%;bottom:-10%;height:74%;
+  background:
+    radial-gradient(78% 58% at 16% 0%, rgba(214,205,186,.10), transparent 62%),
+    repeating-linear-gradient(90deg,#131419 0px,#1b1c22 3px,#25262e 6px,#16171c 9px,#131419 12px);
+  background-size:auto,12px 100%;
+  border-radius:48% 48% 0 0 / 13% 13% 0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),inset 0 40px 100px rgba(0,0,0,.72),0 -70px 140px rgba(0,0,0,.92);
+}
+.sofa::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85) 100%);
+}
+.cat{position:absolute;left:46%;bottom:14%;width:min(54vw,680px);aspect-ratio:16/9}
+.cat-body{
+  position:absolute;left:0;bottom:0;width:100%;height:80%;
+  background:radial-gradient(70% 92% at 42% 56%,#111216 0%,#08080a 55%,#050506 100%);
+  border-radius:50% 50% 46% 46% / 62% 62% 38% 38%;
+  box-shadow:-28px -12px 70px rgba(0,0,0,.95),inset 26px 8px 46px rgba(190,180,160,.05);
+  animation:breathe 7.5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018) translateY(-1px)}}
+.cat-tail{
+  position:absolute;left:-7%;bottom:4%;width:48%;height:30%;
+  border:16px solid transparent;border-top-color:#08080a;border-left-color:#08080a;
+  border-radius:50%;transform:rotate(-6deg);filter:blur(.5px);
+}
+.cat-head{position:absolute;right:5%;top:0;width:36%;aspect-ratio:1}
+.cat-head::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(58% 58% at 40% 36%,#131418,#07070a 66%,#050506);
+}
+.ear{position:absolute;top:-13%;width:34%;height:40%;background:#0a0a0c}
+.ear.l{left:3%;clip-path:polygon(0 100%,18% 0,100% 100%)}
+.ear.r{right:3%;clip-path:polygon(0 100%,82% 0,100% 100%)}
+.eye{
+  position:absolute;top:46%;width:16%;height:11%;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#fdfbf5,#e6dfd0 58%,#b6ad9c 100%);
+  box-shadow:0 0 10px 2px rgba(240,234,220,.55),0 0 32px 9px rgba(240,234,220,.16);
+  animation:blink 9s infinite;
+}
+.eye.l{left:26%}.eye.r{left:58%}
+.eye::after{
+  content:'';position:absolute;left:46%;top:6%;width:18%;height:88%;border-radius:50%;
+  background:rgba(8,8,10,.85);
+}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.05)}}
+
+.hero{position:relative;height:100dvh;min-height:620px;overflow:hidden}
+.hero-copy{
+  position:absolute;left:clamp(22px,5.5vw,92px);bottom:clamp(60px,16vh,150px);
+  z-index:20;max-width:min(520px,84vw);
+}
+.eyebrow{
+  font:400 10px/1 var(--mono);letter-spacing:.42em;text-transform:uppercase;
+  color:var(--fog);margin-bottom:22px;
+}
+.wordmark{
+  margin:0;font:200 clamp(2.6rem,11.5vw,8.2rem)/.94 var(--sans);
+  letter-spacing:.24em;color:var(--bone);text-transform:uppercase;
+  text-shadow:0 0 80px rgba(233,229,220,.09);
+}
+.tagline{
+  margin:26px 0 0;font:italic 400 clamp(1rem,1.5vw,1.28rem)/1.5 var(--serif);
+  color:var(--ash);max-width:34ch;
+}
+.cta{
+  margin-top:34px;padding:15px 44px;background:transparent;cursor:pointer;
+  border:1px solid rgba(233,229,220,.24);color:var(--bone);
+  font:400 10px/1 var(--mono);letter-spacing:.36em;text-transform:uppercase;
+  transition:background .45s,border-color .45s,letter-spacing .45s;
+}
+.cta:hover{background:rgba(233,229,220,.06);border-color:rgba(233,229,220,.6);letter-spacing:.44em}
+.hero-foot{
+  position:absolute;left:clamp(22px,5.5vw,92px);right:clamp(22px,5.5vw,92px);bottom:26px;
+  z-index:20;display:flex;justify-content:space-between;
+  font:400 9px/1 var(--mono);letter-spacing:.34em;color:#3a3a42;text-transform:uppercase;
+}
+
+.gate{
+  position:fixed;inset:0;z-index:500;display:none;place-items:center;padding:24px;
+  background:rgba(4,4,6,.88);backdrop-filter:blur(16px) saturate(.55);
+}
+.gate.open{display:grid;animation:fadeIn .5s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.gate-card{
+  width:min(460px,100%);padding:clamp(28px,4vw,44px);
+  background:linear-gradient(180deg,#0e0e12,#08080a);
+  border:1px solid var(--line);border-radius:3px;
+  box-shadow:0 50px 120px -30px #000,inset 0 1px 0 rgba(255,255,255,.05);
+  animation:rise .6s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.gate-eyebrow{font:400 9px/1 var(--mono);letter-spacing:.4em;color:var(--fog);text-transform:uppercase}
+.gate-card h2{margin:16px 0 8px;font:400 clamp(1.5rem,4vw,1.9rem)/1.15 var(--serif);color:var(--bone)}
+.gate-sub{margin:0;font-size:.86rem;line-height:1.7;color:var(--fog)}
+.field{display:block;margin-top:22px}
+.field > span{
+  display:block;margin-bottom:9px;
+  font:400 9px/1 var(--mono);letter-spacing:.26em;color:var(--fog);text-transform:uppercase;
+}
+.field input{
+  width:100%;padding:10px 0;background:transparent;border:0;outline:0;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  color:var(--bone);font:400 14px/1.4 var(--mono);letter-spacing:.06em;
+  transition:border-color .35s,box-shadow .35s;
+}
+.field input:focus{
+  border-bottom-color:rgba(233,229,220,.7);
+  box-shadow:0 10px 26px -20px rgba(233,229,220,.95);
+}
+.gate-btn{
+  width:100%;margin-top:30px;padding:15px;cursor:pointer;background:transparent;
+  border:1px solid rgba(233,229,220,.22);color:var(--bone);
+  font:400 10px/1 var(--mono);letter-spacing:.36em;text-transform:uppercase;
+  transition:background .4s,border-color .4s;
+}
+.gate-btn:hover{background:rgba(233,229,220,.06);border-color:rgba(233,229,220,.55)}
+.gate-btn:disabled{opacity:.4;cursor:progress}
+.gate-status{
+  margin-top:20px;min-height:18px;
+  font:400 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--fog);
+}
+.gate-status.ok{color:var(--eye);text-shadow:0 0 20px rgba(233,229,220,.35)}
+.gate-status.err{color:#8a4a4a}
+.gate-status.wait{color:var(--glow)}
+.forge{margin-top:26px;border-top:1px solid rgba(255,255,255,.05);padding-top:18px}
+.forge summary{
+  cursor:pointer;list-style:none;
+  font:400 9px/1 var(--mono);letter-spacing:.26em;color:#3c3c44;text-transform:uppercase;
+}
+.forge summary::-webkit-details-marker{display:none}
+.forge summary::before{content:'+ '}
+.forge[open] summary::before{content:'− '}
+.forge .field{margin-top:16px}
+.forge output{
+  display:block;margin-top:14px;word-break:break-all;
+  font:400 11px/1.65 var(--mono);color:var(--glow);
+}
+
+.topbar{
+  position:sticky;top:0;z-index:120;
+  display:flex;align-items:center;gap:18px;
+  padding:18px clamp(18px,4vw,48px);
+  background:rgba(5,5,6,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.topbar .mark{font:200 15px/1 var(--sans);letter-spacing:.44em;color:var(--bone);text-transform:uppercase}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;
+  border:1px solid rgba(255,255,255,.08);border-radius:100px;
+  font:400 9px/1 var(--mono);letter-spacing:.24em;color:var(--fog);text-transform:uppercase;
+}
+.pill.live{color:var(--bone);border-color:rgba(233,229,220,.28)}
+.pill.live .dot{background:var(--eye);box-shadow:0 0 10px 2px rgba(233,229,220,.7)}
+.dot{width:5px;height:5px;border-radius:50%;background:#3a3a42;transition:.4s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.pill.live .dot{animation:pulse 2.2s ease-in-out infinite}
+.spacer{flex:1}
+.ghost-btn{
+  padding:9px 18px;background:transparent;cursor:pointer;
+  border:1px solid rgba(255,255,255,.1);color:var(--ash);
+  font:400 9px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;transition:.35s;
+}
+.ghost-btn:hover{color:var(--bone);border-color:rgba(233,229,220,.45)}
+
+.board{
+  display:grid;grid-template-columns:minmax(0,1fr) 330px;
+  grid-template-areas:"stats stats" "log ctrl";
+  gap:16px;padding:clamp(18px,3vw,44px);
+}
+@media (max-width:880px){
+  .board{grid-template-columns:1fr;grid-template-areas:"stats" "log" "ctrl"}
+}
+.panel{
+  position:relative;overflow:hidden;
+  padding:22px;border:1px solid var(--line);border-radius:3px;
+  background:linear-gradient(180deg,rgba(20,20,24,.7),rgba(10,10,13,.7));
+  backdrop-filter:blur(6px);
+}
+.panel::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.013) 0 2px,transparent 2px 9px);
+}
+
+.stats{grid-area:stats;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:600px){.stats{grid-template-columns:1fr;gap:12px}}
+.stat{
+  position:relative;padding:24px 22px;border:1px solid var(--line);border-radius:3px;
+  background:linear-gradient(180deg,rgba(20,20,24,.72),rgba(9,9,12,.72));overflow:hidden;
+}
+.stat .label{font:400 9px/1 var(--mono);letter-spacing:.3em;color:var(--fog);text-transform:uppercase}
+.stat .value{
+  margin-top:14px;font:300 clamp(2rem,5vw,2.9rem)/1 var(--mono);
+  letter-spacing:-.02em;color:var(--bone);transition:color .4s;
+}
+.stat.hits .value{color:var(--glow);text-shadow:0 0 44px rgba(214,203,178,.22)}
+.stat.bad .value{color:#4c4c55}
+.stat .sub{margin-top:8px;font:italic 400 .82rem/1.4 var(--serif);color:#3f3f47}
+
+.log-panel{grid-area:log;display:flex;flex-direction:column;min-height:0}
+.log-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.log-head h3{margin:0;font:400 10px/1 var(--mono);letter-spacing:.3em;color:var(--fog);text-transform:uppercase}
+.current{
+  font:400 11px/1 var(--mono);color:var(--ash);letter-spacing:.04em;
+  max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.current b{color:var(--fog);font-weight:400}
+.log{
+  margin-top:14px;height:440px;overflow-y:auto;scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,.12) transparent;
+  font:300 12px/1.95 var(--mono);letter-spacing:.02em;
+}
+.log::-webkit-scrollbar{width:6px}
+.log::-webkit-scrollbar-thumb{background:rgba(255,255,255,.09);border-radius:3px}
+.log-line{white-space:pre-wrap;word-break:break-all;animation:lineIn .35s ease both}
+@keyframes lineIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.log-line .t{color:#2f2f37;margin-right:10px}
+.log-scan{color:#4b4b55}
+.log-good{color:var(--ash)}
+.log-bad{color:#3b3b43}
+.log-info{color:var(--fog)}
+
+.hit-card{
+  margin:14px 0;padding:16px 18px;border:1px solid rgba(233,229,220,.2);
+  border-radius:2px;background:linear-gradient(180deg,rgba(233,229,220,.045),transparent);
+  animation:lineIn .5s ease both;
+}
+.hit-title{
+  font:400 10px/1 var(--mono);letter-spacing:.34em;color:var(--eye);text-transform:uppercase;
+  margin-bottom:14px;text-shadow:0 0 26px rgba(233,229,220,.4);
+}
+.hit-title span{color:var(--glow);letter-spacing:.12em}
+.hit-row{display:flex;gap:14px;font:300 11.5px/2 var(--mono)}
+.hit-row b{
+  width:84px;flex:none;color:var(--fog);font-weight:400;
+  letter-spacing:.2em;text-transform:uppercase;font-size:9.5px;
+}
+.hit-row span{color:var(--ash);word-break:break-all}
+.hit-credit{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.06);
+  font:400 9px/1 var(--mono);letter-spacing:.36em;color:#3a3a42;text-transform:uppercase;
+}
+
+.ctrl{grid-area:ctrl;display:flex;flex-direction:column;gap:0}
+.ctrl h3{margin:0 0 20px;font:400 10px/1 var(--mono);letter-spacing:.3em;color:var(--fog);text-transform:uppercase}
+.ctrl .field{margin-top:0;margin-bottom:20px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.btn{
+  padding:14px;cursor:pointer;background:transparent;
+  border:1px solid rgba(233,229,220,.2);color:var(--bone);
+  font:400 10px/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;transition:.4s;
+}
+.btn:hover:not(:disabled){background:rgba(233,229,220,.06);border-color:rgba(233,229,220,.5)}
+.btn:disabled{opacity:.28;cursor:not-allowed}
+.btn.dim{color:var(--fog);border-color:rgba(255,255,255,.08)}
+.meta{
+  margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.05);
+  font:300 10.5px/2 var(--mono);color:#454550;letter-spacing:.08em;
+}
+.meta b{color:var(--fog);font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:9px}
+
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:34px clamp(18px,4vw,48px) 46px;
+  border-top:1px solid rgba(255,255,255,.05);
+  font:400 9px/1 var(--mono);letter-spacing:.32em;color:#35353d;text-transform:uppercase;
+}
+.eyes{display:inline-flex;gap:7px}
+.eyes i{display:block;width:5px;height:5px;border-radius:50%;background:var(--eye);box-shadow:0 0 10px 2px rgba(233,229,220,.55)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<main id="view-landing">
+  <section class="hero">
+    <div class="scene" aria-hidden="true">
+      <div class="side-light"></div>
+      <div class="sofa">
+        <div class="cat">
+          <div class="cat-body"></div>
+          <div class="cat-tail"></div>
+          <div class="cat-head">
+            <div class="ear l"></div>
+            <div class="ear r"></div>
+            <div class="eye l"></div>
+            <div class="eye r"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="eyebrow">Nocturne &nbsp;·&nbsp; Console</div>
+      <h1 class="wordmark">Khyria</h1>
+      <p class="tagline">A quiet late-night instrument. Curled in shadow, listening.</p>
+      <button class="cta" id="open-gate">Enter</button>
+    </div>
+
+    <div class="hero-foot">
+      <span>Est. 2026</span>
+      <span>Khyria</span>
+    </div>
+  </section>
+</main>
+
+<main id="view-app" hidden>
+
+  <div class="topbar">
+    <span class="mark">Khyria</span>
+    <span class="pill" id="status-pill"><span class="dot"></span><span id="status-text">Idle</span></span>
+    <span class="spacer"></span>
+    <span class="pill" id="key-pill">No key</span>
+    <button class="ghost-btn" id="lock-btn">Lock</button>
+  </div>
+
+  <div class="board">
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Good</div>
+        <div class="value" id="stat-good">0</div>
+        <div class="sub">resolved targets</div>
+      </div>
+      <div class="stat hits">
+        <div class="label">Hits</div>
+        <div class="value" id="stat-hits">0</div>
+        <div class="sub">curled up and kept</div>
+      </div>
+      <div class="stat bad">
+        <div class="label">Bad</div>
+        <div class="value" id="stat-bad">0</div>
+        <div class="sub">lost in the dark</div>
+      </div>
+    </div>
+
+    <section class="panel log-panel">
+      <div class="log-head">
+        <h3>Console</h3>
+        <div class="current"><b>current &nbsp;➺&nbsp;</b><span id="cur-email">waiting</span></div>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+    </section>
+
+    <aside class="panel ctrl">
+      <h3>Control</h3>
+
+      <label class="field">
+        <span>Bot Token</span>
+        <input id="in-token" type="text" placeholder="0000000000:AA…" autocomplete="off" spellcheck="false">
+      </label>
+
+      <label class="field">
+        <span>Chat ID</span>
+        <input id="in-chatid" type="text" placeholder="notifier destination" autocomplete="off" inputmode="numeric">
+      </label>
+
+      <div class="row">
+        <label class="field">
+          <span>Workers</span>
+          <input id="in-workers" type="number" min="1" max="32" value="8">
+        </label>
+        <label class="field">
+          <span>Pace</span>
+          <input id="in-pace" type="number" min="1" max="10" value="3">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btn-start">Start</button>
+        <button class="btn dim" id="btn-stop" disabled>Stop</button>
+      </div>
+
+      <div class="meta">
+        <b>Key</b> &nbsp;<span id="meta-key">—</span><br>
+        <b>Chat</b> &nbsp;<span id="meta-chat">—</span><br>
+        <b>Uptime</b> &nbsp;<span id="meta-uptime">00:00:00</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span>Khyria &nbsp;·&nbsp; Nocturne</span>
+    <span class="eyes" aria-hidden="true"><i></i><i></i></span>
+    <span>© 2026 Khyria</span>
+  </footer>
+</main>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-eyebrow">Khyria &nbsp;·&nbsp; Access Control</div>
+    <h2 id="gate-title">Present your key.</h2>
+    <p class="gate-sub">The console opens for chat IDs approved in the registry. Nothing else.</p>
+
+    <form id="gate-form" novalidate>
+      <label class="field">
+        <span>Access Key</span>
+        <input id="in-key" type="text" placeholder="KHYRIA-XXXX-XXXX" autocomplete="off" spellcheck="false" required>
+      </label>
+
+      <label class="field">
+        <span>Telegram Chat ID</span>
+        <input id="in-chat" type="text" placeholder="numeric chat id" autocomplete="off" inputmode="numeric" required>
+      </label>
+
+      <button class="gate-btn" id="gate-btn" type="submit">Verify</button>
+    </form>
+
+    <div class="gate-status" id="gate-status" role="status" aria-live="polite"></div>
+
+    <details class="forge">
+      <summary>Key forge — compute a key hash</summary>
+      <label class="field">
+        <span>Plain key</span>
+        <input id="forge-in" type="text" placeholder="type a key…" autocomplete="off" spellcheck="false">
+      </label>
+      <output id="forge-out">—</output>
+    </details>
+  </div>
+</div>
+
+<script type="module">
+
+/* ──────────────────────────────────────────────────────────────────────────────
+   CONFIG
+   ────────────────────────────────────────────────────────────────────────────── */
+const FIREBASE = {
+  databaseURL: "https://website-f1c89-default-rtdb.firebaseio.com/",
+};
+
+// Render backend — replace with your exact Render URL after deploy.
+const API_BASE = "https://khyria-backend.onrender.com";
+
+const DEMO = FIREBASE.databaseURL.includes("PASTE");
+const DEMO_KEY  = "KHYRIA-0000";
+const DEMO_CHAT = "000000000";
+
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, "0");
+const stamp = () => {
+  const d = new Date();
+  return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+};
+
+async function sha256(str) {
+  const buf = new TextEncoder().encode(str);
+  const digest = await crypto.subtle.digest("SHA-256", buf);
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* ── RTDB gate ───────────────────────────────────────────────────────────────── */
+let db = null, rtdbRef = null, rtdbGet = null;
+
+async function initFirebase() {
+  if (DEMO || db) return;
+  const [{ initializeApp }, rtdb] = await Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"),
+  ]);
+  const app = initializeApp(FIREBASE);
+  db = rtdb.getDatabase(app);
+  rtdbRef = rtdb.ref;
+  rtdbGet = rtdb.get;
+}
+
+async function verifyAccess(key, chat) {
+  if (DEMO) {
+    await new Promise((r) => setTimeout(r, 700));
+    if (chat !== DEMO_CHAT) return { ok: false, code: "not_found" };
+    if (key.trim().toUpperCase() !== DEMO_KEY) return { ok: false, code: "bad_key" };
+    return { ok: true, code: "ok" };
+  }
+  await initFirebase();
+  const snap = await rtdbGet(rtdbRef(db, "access/" + chat));
+  if (!snap.exists()) return { ok: false, code: "not_found" };
+  const data = snap.val() || {};
+  if (data.approved !== true) return { ok: false, code: "pending" };
+  if (data.expiresAt != null && data.expiresAt !== "") {
+    const ms = typeof data.expiresAt === "number" ? data.expiresAt : Date.parse(data.expiresAt);
+    if (!Number.isNaN(ms) && ms < Date.now()) return { ok: false, code: "expired" };
+  }
+  const hash = await sha256(key.trim());
+  const stored = String(data.keyHash || "").trim().toLowerCase();
+  if (!stored || hash !== stored) return { ok: false, code: "bad_key" };
+  return { ok: true, code: "ok", data };
+}
+
+const MESSAGES = {
+  not_found: ["err",  "✗  This chat ID is not in the registry."],
+  pending:   ["wait", "◌  Registered — awaiting approval from Khyria."],
+  expired:   ["err",  "✗  Access has expired."],
+  bad_key:   ["err",  "✗  Invalid key."],
+  offline:   ["err",  "✗  Registry unreachable. Try again."],
+  ok:        ["ok",   "✓  Access granted. Welcome."],
+};
+
+/* ── gate ───────────────────────────────────────────────────────────────────── */
+const gate = $("gate"), gateForm = $("gate-form"), gateBtn = $("gate-btn"), gateStatus = $("gate-status");
+
+function setStatus(state, text) {
+  gateStatus.className = "gate-status " + state;
+  gateStatus.textContent = text;
+}
+
+$("open-gate").addEventListener("click", () => {
+  gate.classList.add("open");
+  setTimeout(() => $("in-key").focus(), 120);
+});
+gate.addEventListener("click", (e) => { if (e.target === gate) gate.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") gate.classList.remove("open"); });
+
+gateForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const key = $("in-key").value.trim();
+  const chat = $("in-chat").value.trim();
+  if (!key || !chat) return setStatus("err", "✗  Key and chat ID are both required.");
+  if (!/^-?\d+$/.test(chat)) return setStatus("err", "✗  Chat ID must be numeric.");
+
+  gateBtn.disabled = true;
+  setStatus("wait", "◌  Knocking…");
+  try {
+    await initFirebase();
+    const res = await verifyAccess(key, chat);
+    const [cls, msg] = MESSAGES[res.code] || MESSAGES.not_found;
+    setStatus(cls, msg);
+    if (res.ok) {
+      sessionStorage.setItem("khyria.session", JSON.stringify({ key: key.toUpperCase(), chat, at: Date.now() }));
+      setTimeout(unlock, 620);
+    }
+  } catch (err) {
+    console.error(err);
+    setStatus("err", MESSAGES.offline[1]);
+  } finally {
+    gateBtn.disabled = false;
+  }
+});
+
+$("forge-in").addEventListener("input", async (e) => {
+  const v = e.target.value.trim();
+  if (!v) { $("forge-out").textContent = "—"; return; }
+  try { $("forge-out").textContent = await sha256(v); }
+  catch { $("forge-out").textContent = "hash unavailable"; }
+});
+
+/* ── view switching ──────────────────────────────────────────────────────────── */
+function unlock() {
+  const raw = sessionStorage.getItem("khyria.session");
+  let session = { key: "—", chat: "—" };
+  try { if (raw) session = JSON.parse(raw); } catch {}
+
+  $("view-landing").hidden = true;
+  $("view-app").hidden = false;
+  gate.classList.remove("open");
+  window.scrollTo(0, 0);
+
+  $("key-pill").textContent = "Key · " + (session.key || "—");
+  $("meta-key").textContent = session.key || "—";
+  $("meta-chat").textContent = session.chat || "—";
+
+  log("info", "session opened — khyria nocturne");
+  render();
+}
+
+function lock() {
+  sessionStorage.removeItem("khyria.session");
+  stopEngine();
+  $("view-app").hidden = true;
+  $("view-landing").hidden = false;
+  $("in-key").value = ""; $("in-chat").value = "";
+  setStatus("", "");
+  window.scrollTo(0, 0);
+}
+
+$("lock-btn").addEventListener("click", lock);
+
+(function resume() {
+  const raw = sessionStorage.getItem("khyria.session");
+  if (!raw) return;
+  try { const s = JSON.parse(raw); if (s && s.chat) unlock(); } catch {}
+})();
+
+/* ── engine — real backend worker pool ─────────────────────────────────────── */
+const state = {
+  running: false, good: 0, hits: 0, bad: 0,
+  current: "waiting", started: 0,
+  abort: null, workers: 0,
+};
+
+const logEl = $("log");
+
+function log(type, text) {
+  const line = document.createElement("div");
+  line.className = `log-line log-${type}`;
+  line.innerHTML = `<span class="t">${stamp()}</span>${escapeHtml(text)}`;
+  logEl.appendChild(line);
+  trimLog();
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function pushHit(d) {
+  const el = document.createElement("div");
+  el.className = "hit-card";
+  el.innerHTML = `
+    <div class="hit-title">Hit <span>@${escapeHtml(d.username || "—")}</span></div>
+    <div class="hit-row"><b>Name</b><span>${escapeHtml(d.name || "—")}</span></div>
+    <div class="hit-row"><b>Email</b><span>${escapeHtml(d.email || "—")}</span></div>
+    <div class="hit-row"><b>Domain</b><span>${escapeHtml(d.domain || "gmail.com")}</span></div>
+    <div class="hit-row"><b>Followers</b><span>${escapeHtml(String(d.followers ?? "—"))}</span></div>
+    <div class="hit-row"><b>Posts</b><span>${escapeHtml(String(d.posts ?? "—"))}</span></div>
+    <div class="hit-row"><b>Year</b><span>${escapeHtml(String(d.year ?? "—"))}</span></div>
+    <div class="hit-credit">Khyria</div>
+  `;
+  logEl.appendChild(el);
+  trimLog();
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+function trimLog() {
+  while (logEl.children.length > 160) logEl.removeChild(logEl.firstChild);
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
+  ));
+}
+
+function render() {
+  $("stat-good").textContent = state.good;
+  $("stat-hits").textContent = state.hits;
+  $("stat-bad").textContent = state.bad;
+  $("cur-email").textContent = state.current;
+
+  const pill = $("status-pill");
+  pill.classList.toggle("live", state.running);
+  $("status-text").textContent = state.running
+    ? `Running · ${state.workers}w`
+    : "Idle";
+}
+
+setInterval(() => {
+  if (!state.running || !state.started) return;
+  const s = Math.floor((Date.now() - state.started) / 1000);
+  $("meta-uptime").textContent =
+    `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
+}, 1000);
+
+async function fetchStep() {
+  const r = await fetch(`${API_BASE}/api/worker/step`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "{}",
+    signal: state.abort.signal,
+  });
+  if (!r.ok) throw new Error("http " + r.status);
+  return r.json();
+}
+
+async function notifyTelegram(hit) {
+  const token = $("in-token").value.trim();
+  const chat  = $("in-chatid").value.trim();
+  if (!token || !chat) return;
+  const text = [
+    "═══════════════════════════════════════",
+    "  ♡  KHYRIA HIT  ♡",
+    "═══════════════════════════════════════",
+    `  Name      ➺ ${hit.name || "—"}`,
+    `  Username  ➺ @${hit.username || "—"}`,
+    `  Domain    ➺ ${hit.domain || "gmail.com"}`,
+    `  Followers ➺ ${hit.followers ?? "—"}`,
+    `  Posts     ➺ ${hit.posts ?? "—"}`,
+    `  Email     ➺ ${hit.email}`,
+    `  Year      ➺ ${hit.year ?? "—"}`,
+    `  Profile   ➺ https://instagram.com/${hit.username || ""}`,
+    "═══════════════════════════════════════",
+    "  owner     ➺  @zhyriaabout",
+    "═══════════════════════════════════════",
+  ].join("\n");
+  try {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chat, text, parse_mode: "HTML", disable_web_page_preview: true }),
+    });
+  } catch (e) {
+    log("bad", "·  telegram notify failed");
+  }
+}
+
+async function workerLoop(id) {
+  while (state.running) {
+    try {
+      const data = await fetchStep();
+
+      if (data.kind === "scan" || data.email) {
+        state.current = data.email || "…";
+        render();
+        log("scan", `·  scanning   ${data.email || ""}`);
+      }
+
+      if (data.kind === "good") {
+        state.good++; render();
+        log("good", `✓  good       ${data.email}`);
+      } else if (data.kind === "hit") {
+        state.good++; state.hits++; render();
+        log("good", `✓  hit        ${data.email}`);
+        pushHit(data);
+        notifyTelegram(data);
+      } else if (data.kind === "bad") {
+        state.bad++; render();
+        log("bad", `✗  bad        ${data.email || ""}`);
+      } else if (data.kind === "idle") {
+        await new Promise((r) => setTimeout(r, 400));
+      }
+    } catch (e) {
+      if (!state.running) break;
+      log("bad", `!  worker ${id} error — retrying`);
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+  }
+}
+
+/* dry-run fallback if API_BASE is empty (keep the console alive when testing offline) */
+const WORDS = ["nocturne","velvet","corduroy","ember","midnight","kitten","shadow","moth","drift","obsidian","lull","saffron","quiet","hush","onyx","dusk"];
+function simStep() {
+  const a = WORDS[Math.floor(Math.random() * WORDS.length)];
+  const b = WORDS[Math.floor(Math.random() * WORDS.length)];
+  const n = 10 + Math.floor(Math.random() * 89);
+  const username = `${a}_${b}${n}`;
+  const email = `${username}@gmail.com`;
+  const roll = Math.random();
+  if (roll < 0.44) return { kind: "good", email };
+  if (roll < 0.64) return {
+    kind: "hit", email, username, name: "",
+    followers: Math.floor(Math.random() * 90000),
+    posts: Math.floor(Math.random() * 400),
+    year: 2011 + Math.floor(Math.random() * 14),
+    domain: "gmail.com",
+  };
+  return { kind: "bad", email };
+}
+async function simWorkerLoop(id) {
+  while (state.running) {
+    const data = simStep();
+    state.current = data.email; render();
+    log("scan", `·  scanning   ${data.email}`);
+    if (data.kind === "good") {
+      state.good++; render();
+      log("good", `✓  good       ${data.email}`);
+    } else if (data.kind === "hit") {
+      state.good++; state.hits++; render();
+      log("good", `✓  hit        ${data.email}`);
+      pushHit(data);
+    } else {
+      state.bad++; render();
+      log("bad", `✗  bad        ${data.email}`);
+    }
+    await new Promise((r) => setTimeout(r, 500 + Math.random() * 700));
+  }
+}
+
+function startEngine() {
+  if (state.running) return;
+  state.running = true;
+  state.started = Date.now();
+  state.abort = new AbortController();
+  state.workers = Math.max(1, Math.min(32, Number($("in-workers").value) || 8));
+
+  $("btn-start").disabled = true;
+  $("btn-stop").disabled = false;
+
+  const real = API_BASE && API_BASE.startsWith("http");
+  log("info", real
+    ? `engine armed — ${state.workers} workers against ${API_BASE}`
+    : "engine armed — dry-run simulation (no API_BASE set)");
+  render();
+
+  const loop = real ? workerLoop : simWorkerLoop;
+  for (let i = 0; i < state.workers; i++) loop(i);
+}
+
+function stopEngine() {
+  if (!state.running) return;
+  state.running = false;
+  if (state.abort) state.abort.abort();
+  $("btn-start").disabled = false;
+  $("btn-stop").disabled = true;
+  log("info", "engine halted");
+  render();
+}
+
+$("btn-start").addEventListener("click", startEngine);
+$("btn-stop").addEventListener("click", stopEngine);
+
+render();
+</script>
+</body>
+</html>
